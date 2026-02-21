@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Add User</h3>
+
+<form action="/add" method="POST">
+    Name: <input type="text" name="name" required>
+    Email: <input type="email" name="email" required>
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<h3>User List</h3>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Action</th>
+    </tr>
+
+    {% for user in users %}
+    <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>
+            <a href="/edit/{{ user.id }}">Edit</a>
+            <a href="/delete/{{ user.id }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

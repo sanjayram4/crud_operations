@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Edit User</h3>
+
+<form action="/update/{{ user.id }}" method="POST">
+    Name: <input type="text" name="name" value="{{ user.name }}" required>
+    Email: <input type="email" name="email" value="{{ user.email }}" required>
+    <button type="submit">Update</button>
+</form>
+
+<a href="/">Back</a>
+
+{% endblock %}
